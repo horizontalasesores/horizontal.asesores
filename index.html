@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Horizontal Asesores - Expertos en asesoría inmobiliaria, administración de propiedad horizontal, outsourcing administrativo y consultoría empresarial.">
+    <meta name="keywords" content="asesoría inmobiliaria, propiedad horizontal, bienes raíces, outsourcing administrativo, consultoría empresarial">
+    <title>Horizontal Asesores | Expertos en Gestión Inmobiliaria y Empresarial</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#1e3a8a',      /* Azul corporativo oscuro */
+                        secondary: '#3b82f6',    /* Azul brillante */
+                        accent: '#f59e0b',       /* Dorado/Ámbar */
+                        dark: '#0f172a',         /* Negro azulado */
+                        light: '#f8fafc',        /* Gris muy claro */
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Estilos personalizados adicionales */
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(30, 58, 138, 0.9) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+        
+        .service-card {
+            transition: all 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .property-card img {
+            transition: transform 0.5s ease;
+        }
+        
+        .property-card:hover img {
+            transform: scale(1.05);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Chatbot styles */
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .chat-window {
+            display: none;
+            width: 320px;
+            height: 400px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .chat-window.active {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .chat-message {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin: 4px 0;
+            font-size: 14px;
+        }
+        
+        .chat-bot {
+            background: #f1f5f9;
+            align-self: flex-start;
+        }
+        
+        .chat-user {
+            background: #3b82f6;
+            color: white;
+            align-self: flex-end;
+        }
+        
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a8a;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white">
+
+    <!-- ============================================
+         NAVEGACIÓN PRINCIPAL
+         ============================================ -->
+    <nav class="fixed w-full bg-white/95 backdrop-blur-md shadow-md z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-building text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-primary">Horizontal<span class="text-secondary">Asesores</span></span>
+                </a>
+                
+                <!-- Menú Desktop -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#inicio" class="text-gray-700 hover:text-primary font-medium transition">Inicio</a>
+                    <a href="#nosotros" class="text-gray-700 hover:text-primary font-medium transition">Nosotros</a>
+                    <a href="#servicios" class="text-gray-700 hover:text-primary font-medium transition">Servicios</a>
+                    <a href="#propiedades" class="text-gray-700 hover:text-primary font-medium transition">Propiedades</a>
+                    <a href="#galeria" class="text-gray-700 hover:text-primary font-medium transition">Galería</a>
+                    <a href="#testimonios" class="text-gray-700 hover:text-primary font-medium transition">Testimonios</a>
+                    <a href="#contacto" class="bg-primary text-white px-6 py-2 rounded-full hover:bg-secondary transition font-medium">
+                        Contacto
+                    </a>
+                </div>
+                
+                <!-- Botón Menú Móvil -->
+                <button class="md:hidden text-gray-700 text-2xl" onclick="toggleMobileMenu()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            
+            <!-- Menú Móvil -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-3">
+                <a href="#inicio" class="block text-gray-700 hover:text-primary font-medium py-2">Inicio</a>
+                <a href="#nosotros" class="block text-gray-700 hover:text-primary font-medium py-2">Nosotros</a>
+                <a href="#servicios" class="block text-gray-700 hover:text-primary font-medium py-2">Servicios</a>
+                <a href="#propiedades" class="block text-gray-700 hover:text-primary font-medium py-2">Propiedades</a>
+                <a href="#contacto" class="block bg-primary text-white px-6 py-2 rounded-full text-center font-medium">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         SECCIÓN HERO / INICIO
+         ============================================ -->
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20">
+        <!-- Imagen de fondo -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1920&h=1080&fit=crop" 
+                 alt="Edificios corporativos" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 hero-bg"></div>
+        </div>
+        
+        <!-- Contenido Hero -->
+        <div class="relative z-10 container mx-auto px-6 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight scroll-reveal">
+                Excelencia en Gestión<br>
+                <span class="text-accent">Inmobiliaria y Empresarial</span>
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto text-gray-200 scroll-reveal">
+                Más de 15 años brindando soluciones integrales en asesoría inmobiliaria, 
+                administración de propiedad horizontal y consultoría empresarial.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center scroll-reveal">
+                <a href="#contacto" class="bg-accent text-dark px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-400 transition transform hover:scale-105 shadow-lg">
+                    Solicitar Asesoría
+                </a>
+                <a href="#servicios" class="border-2 border-white text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-white hover:text-primary transition">
+                    Ver Servicios
+                </a>
+            </div>
+            
+            <!-- Iconos de servicios rápidos -->
+            <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto scroll-reveal">
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+                        <i class="fas fa-home text-2xl text-accent"></i>
+                    </div>
+                    <p class="font-medium">Inmobiliaria</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+                        <i class="fas fa-building text-2xl text-accent"></i>
+                    </div>
+                    <p class="font-medium">Propiedad Horizontal</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+                        <i class="fas fa-chart-line text-2xl text-accent"></i>
+                    </div>
+                    <p class="font-medium">Consultoría</p>
+                </div>
+                <div class="text-center">
+                    <div class="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-3 backdrop-blur-sm">
+                        <i class="fas fa-calculator text-2xl text-accent"></i>
+                    </div>
+                    <p class="font-medium">Outsourcing</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN NOSOTROS
+         ============================================ -->
+    <section id="nosotros" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <!-- Encabezado -->
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Quiénes Somos</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Imagen -->
+                <div class="scroll-reveal">
+                    <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=600&fit=crop" 
+                         alt="Equipo Horizontal Asesores" 
+                         class="rounded-2xl shadow-2xl w-full">
+                </div>
+                
+                <!-- Contenido -->
+                <div class="scroll-reveal">
+                    <h3 class="text-2xl font-bold text-primary mb-4">Comprometidos con su Éxito</h3>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Horizontal Asesores nació en 2008 con la visión de transformar la gestión inmobiliaria 
+                        y empresarial en Colombia. Somos un equipo multidisciplinario de profesionales 
+                        dedicados a proporcionar soluciones integrales que generan valor real a nuestros clientes.
+                    </p>
+                    
+                    <!-- Misión -->
+                    <div class="mb-6 bg-white p-6 rounded-xl shadow-md border-l-4 border-primary">
+                        <h4 class="font-bold text-primary mb-2"><i class="fas fa-bullseye mr-2"></i>Misión</h4>
+                        <p class="text-gray-600 text-sm">
+                            Proveer servicios de asesoría inmobiliaria y empresarial con los más altos estándares 
+                            de calidad, ética profesional y compromiso, garantizando la satisfacción total de nuestros clientes.
+                        </p>
+                    </div>
+                    
+                    <!-- Visión -->
+                    <div class="mb-6 bg-white p-6 rounded-xl shadow-md border-l-4 border-secondary">
+                        <h4 class="font-bold text-secondary mb-2"><i class="fas fa-eye mr-2"></i>Visión</h4>
+                        <p class="text-gray-600 text-sm">
+                            Ser reconocidos como la firma líder en gestión inmobiliaria y consultoría empresarial 
+                            en la región, destacados por nuestra innovación, confiabilidad y resultados excepcionales.
+                        </p>
+                    </div>
+                    
+                    <!-- Valores -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="font-medium text-gray-700">Transparencia</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="font-medium text-gray-700">Excelencia</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="font-medium text-gray-700">Compromiso</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-accent"></i>
+                            <span class="font-medium text-gray-700">Innovación</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN SERVICIOS
+         ============================================ -->
+    <section id="servicios" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- Encabezado -->
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Nuestros Servicios</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    Soluciones integrales diseñadas para satisfacer todas sus necesidades inmobiliarias y empresariales
+                </p>
+            </div>
+            
+            <!-- Grid de Servicios -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- 1. Asesoría Inmobiliaria -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
+                        <i class="fas fa-home text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">Asesoría Inmobiliaria</h3>
+                        <ul class="space-y-2 text-gray-600 text-sm mb-4">
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Compra y venta de inmuebles</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Estudios de mercado detallados</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Asesoría en inversiones inmobiliarias</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Avalúos profesionales</li>
+                        </ul>
+                        <button onclick="selectService('Asesoría Inmobiliaria')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition">
+                            Solicitar Info
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 2. Administración Propiedad Horizontal -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-secondary to-primary flex items-center justify-center">
+                        <i class="fas fa-building text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">Administración PH</h3>
+                        <ul class="space-y-2 text-gray-600 text-sm mb-4">
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Administración integral de edificios</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Manejo de cartera de cobro</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Gestión de proveedores</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Cumplimiento normativo</li>
+                        </ul>
+                        <button onclick="selectService('Administración PH')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition">
+                            Solicitar Info
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 3. Bienes Raíces -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center">
+                        <i class="fas fa-key text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">Bienes Raíces</h3>
+                        <ul class="space-y-2 text-gray-600 text-sm mb-4">
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Promoción de propiedades</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Arriendo residencial y comercial</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Gestión de propiedades</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Marketing inmobiliario</li>
+                        </ul>
+                        <button onclick="selectService('Bienes Raíces')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition">
+                            Solicitar Info
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 4. Outsourcing Administrativo -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-purple-600 to-primary flex items-center justify-center">
+                        <i class="fas fa-tasks text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">Outsourcing Administrativo</h3>
+                        <ul class="space-y-2 text-gray-600 text-sm mb-4">
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Gestión administrativa integral</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Apoyo operativo especializado</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Optimización de procesos</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Digitalización documental</li>
+                        </ul>
+                        <button onclick="selectService('Outsourcing Administrativo')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition">
+                            Solicitar Info
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 5. Outsourcing Contable -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-green-600 to-teal-600 flex items-center justify-center">
+                        <i class="fas fa-calculator text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">Outsourcing Contable</h3>
+                        <ul class="space-y-2 text-gray-600 text-sm mb-4">
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Contabilidad empresarial</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Reportes financieros mensuales</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Cumplimiento tributario</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Asesoría fiscal especializada</li>
+                        </ul>
+                        <button onclick="selectService('Outsourcing Contable')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition">
+                            Solicitar Info
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 6. Consultoría Empresarial -->
+                <div class="service-card bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 scroll-reveal">
+                    <div class="h-48 bg-gradient-to-br from-red-600 to-pink-600 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-6xl text-white/80"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-3">Consultoría Empresarial</h3>
+                        <ul class="space-y-2 text-gray-600 text-sm mb-4">
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Planeación estratégica</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Optimización organizacional</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Desarrollo empresarial</li>
+                            <li class="flex items-start"><i class="fas fa-check text-accent mt-1 mr-2"></i>Gestión del cambio</li>
+                        </ul>
+                        <button onclick="selectService('Consultoría Empresarial')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition">
+                            Solicitar Info
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN PROPIEDADES DESTACADAS
+         ============================================ -->
+    <section id="propiedades" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <!-- Encabezado -->
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Propiedades Destacadas</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600">Encuentre su inmueble ideal con nosotros</p>
+            </div>
+            
+            <!-- Grid de Propiedades - EDITABLE -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="properties-grid">
+                <!-- Las propiedades se cargan desde el archivo data.js -->
+            </div>
+            
+            <!-- Botón Ver Más -->
+            <div class="text-center mt-12">
+                <button onclick="loadMoreProperties()" class="border-2 border-primary text-primary px-8 py-3 rounded-full font-bold hover:bg-primary hover:text-white transition">
+                    Ver Todas las Propiedades
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN GALERÍA
+         ============================================ -->
+    <section id="galeria" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <!-- Encabezado -->
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Galería de Proyectos</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full mb-4"></div>
+            </div>
+            
+            <!-- Grid de Galería -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="gallery-grid">
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&h=400&fit=crop" 
+                         alt="Edificio residencial" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop" 
+                         alt="Torre corporativa" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&h=400&fit=crop" 
+                         alt="Casa moderna" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop" 
+                         alt="Oficinas" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop" 
+                         alt="Apartamento lujo" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop" 
+                         alt="Conjunto residencial" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=600&h=400&fit=crop" 
+                         alt="Sala de juntas" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+                
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer scroll-reveal" onclick="openLightbox(this)">
+                    <img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=600&h=400&fit=crop" 
+                         alt="Edificio administrado" 
+                         class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fas fa-search-plus text-white text-3xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white text-4xl hover:text-accent transition">
+            <i class="fas fa-times"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="Imagen ampliada" class="max-w-full max-h-[90vh] rounded-lg">
+    </div>
+
+    <!-- ============================================
+         SECCIÓN TESTIMONIOS
+         ============================================ -->
+    <section id="testimonios" class="py-20 bg-primary text-white">
+        <div class="container mx-auto px-6">
+            <!-- Encabezado -->
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4">Lo Que Dicen Nuestros Clientes</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full"></div>
+            </div>
+            
+            <!-- Grid de Testimonios - EDITABLE -->
+            <div class="grid md:grid-cols-3 gap-8" id="testimonials-grid">
+                <!-- Los testimonios se cargan desde data.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         SECCIÓN CONTACTO
+         ============================================ -->
+    <section id="contacto" class="py-20 bg-light">
+        <div class="container mx-auto px-6">
+            <!-- Encabezado -->
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl font-bold text-dark mb-4">Contáctenos</h2>
+                <div class="w-24 h-1 bg-accent mx-auto rounded-full mb-4"></div>
+                <p class="text-gray-600">Estamos listos para ayudarle. Escríbanos y responderemos a la brevedad.</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Formulario de Contacto -->
+                <div class="bg-white rounded-2xl shadow-xl p-8 scroll-reveal">
+                    <h3 class="text-2xl font-bold text-dark mb-6">Envíenos un Mensaje</h3>
+                    
+                    <!-- Formulario usando Formspree (GRATUITO) -->
+                    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="space-y-6" id="contact-form">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Nombre Completo *</label>
+                                <input type="text" name="name" required 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                                       placeholder="Su nombre">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Teléfono *</label>
+                                <input type="tel" name="phone" required 
+                                       class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                                       placeholder="Su teléfono">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Correo Electrónico *</label>
+                            <input type="email" name="email" required 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                                   placeholder="su@email.com">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Servicio de Interés</label>
+                            <select name="service" id="service-select"
+                                    class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                                <option value="">Seleccione un servicio</option>
+                                <option value="Asesoría Inmobiliaria">Asesoría Inmobiliaria</option>
+                                <option value="Administración PH">Administración de Propiedad Horizontal</option>
+                                <option value="Bienes Raíces">Bienes Raíces</option>
+                                <option value="Outsourcing Administrativo">Outsourcing Administrativo</option>
+                                <option value="Outsourcing Contable">Outsourcing Contable</option>
+                                <option value="Consultoría Empresarial">Consultoría Empresarial</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Mensaje</label>
+                            <textarea name="message" rows="4" 
+                                      class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
+                                      placeholder="¿En qué podemos ayudarle?"></textarea>
+                        </div>
+                        
+                        <button type="submit" 
+                                class="w-full bg-primary text-white font-bold py-4 rounded-lg hover:bg-secondary transition transform hover:scale-[1.02] shadow-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+                
+                <!-- Información de Contacto y Mapa -->
+                <div class="space-y-8 scroll-reveal">
+                    <!-- Tarjetas de Info -->
+                    <div class="grid sm:grid-cols-2 gap-4">
+                        <div class="bg-white p-6 rounded-xl shadow-md flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-map-marker-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark mb-1">Dirección</h4>
+                                <p class="text-gray-600 text-sm">Carrera 38C # 26-95, Piso 5<br>Soledad, Atlántico, Colombia</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-phone text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark mb-1">Teléfono</h4>
+                                <p class="text-gray-600 text-sm"><br>+57 300 611 9185</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-envelope text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark mb-1">Email</h4>
+                                <p class="text-gray-600 text-sm"><br>horizontal.asesores@gmail.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-6 rounded-xl shadow-md flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-clock text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-dark mb-1">Horario</h4>
+                                <p class="text-gray-600 text-sm">Lun - Vie: 8:00 - 18:00<br>Sáb: 9:00 - 13:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Mapa de Google Maps -->
+                    <div class="bg-white p-2 rounded-xl shadow-lg">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d254508.39280650613!2d-74.24789384575036!3d4.648625932164217!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e3f9bfd2da6cb29%3A0x2d093f773e7ed5c1!2sBogot%C3%A1%2C%20Colombia!5e0!3m2!1ses!2sus!4v1699999999999!5m2!1ses!2sus"
+                            width="100%" 
+                            height="300" 
+                            style="border:0; border-radius: 8px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         FOOTER
+         ============================================ -->
+    <footer class="bg-dark text-white pt-16 pb-8">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-12">
+                <!-- Logo y Descripción -->
+                <div class="col-span-1 md:col-span-1">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-building text-white text-xl"></i>
+                        </div>
+                        <span class="text-2xl font-bold">Horizontal<span class="text-secondary">Asesores</span></span>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">
+                        Expertos en gestión inmobiliaria y empresarial. Su socio estratégico para el crecimiento y administración de sus activos.
+                    </p>
+                    <!-- Redes Sociales -->
+                    <div class="flex space-x-4">
+                        <a href="https://facebook.com/horizontalasesores" target="_blank" 
+                           class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/horizontalasesores" target="_blank" 
+                           class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://linkedin.com/company/horizontalasesores" target="_blank" 
+                           class="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center hover:bg-primary transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Menú Rápido -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-accent">Menú Rápido</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#inicio" class="hover:text-white transition">Inicio</a></li>
+                        <li><a href="#nosotros" class="hover:text-white transition">Nosotros</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Servicios</a></li>
+                        <li><a href="#propiedades" class="hover:text-white transition">Propiedades</a></li>
+                        <li><a href="#contacto" class="hover:text-white transition">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Servicios -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-accent">Servicios</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#servicios" class="hover:text-white transition">Asesoría Inmobiliaria</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Administración PH</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Bienes Raíces</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Outsourcing</a></li>
+                        <li><a href="#servicios" class="hover:text-white transition">Consultoría</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contacto -->
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-accent">Contacto</h4>
+                    <ul class="space-y-3 text-gray-400 text-sm">
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-map-marker-alt text-primary"></i>
+                            <span>Carrera 38C # 26-95, Soledad, Atlántico</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-phone text-primary"></i>
+                            <span>+57 300 611 9185</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <i class="fas fa-envelope text-primary"></i>
+                            <span>horizontal.asesores@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Copyright -->
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500 text-sm">
+                <p>&copy; 2024 Horizontal Asesores. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============================================
+         BOTÓN FLOTANTE WHATSAPP
+         ============================================ -->
+    <a href="https://wa.me/573101234567?text=Hola,%20quiero%20recibir%20asesoría%20de%20Horizontal%20Asesores." 
+       target="_blank"
+       class="whatsapp-float bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-2xl shadow-2xl hover:bg-green-600 transition transform hover:scale-110"
+       title="Chatear por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ============================================
+         CHATBOT INTERACTIVO
+         ============================================ -->
+    <div class="chat-widget">
+        <!-- Ventana de Chat -->
+        <div id="chat-window" class="chat-window">
+            <!-- Header -->
+            <div class="bg-primary text-white p-4 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-white/20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm">Asistente Virtual</h4>
+                        <p class="text-xs text-green-300">● En línea</p>
+                    </div>
+                </div>
+                <button onclick="toggleChat()" class="text-white/80 hover:text-white">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Mensajes -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50">
+                <div class="chat-message chat-bot">
+                    ¡Hola! Soy el asistente virtual de Horizontal Asesores. ¿En qué puedo ayudarle hoy?
+                </div>
+            </div>
+            
+            <!-- Opciones Rápidas -->
+            <div class="p-3 bg-white border-t border-gray-200">
+                <div class="grid grid-cols-2 gap-2 mb-3">
+                    <button onclick="sendQuickMessage('servicios')" class="text-xs bg-gray-100 hover:bg-primary hover:text-white py-2 px-3 rounded-lg transition text-left">
+                        Ver servicios
+                    </button>
+                    <button onclick="sendQuickMessage('propiedades')" class="text-xs bg-gray-100 hover:bg-primary hover:text-white py-2 px-3 rounded-lg transition text-left">
+                        Propiedades
+                    </button>
+                    <button onclick="sendQuickMessage('contacto')" class="text-xs bg-gray-100 hover:bg-primary hover:text-white py-2 px-3 rounded-lg transition text-left">
+                        Contactar
+                    </button>
+                    <button onclick="sendQuickMessage('whatsapp')" class="text-xs bg-gray-100 hover:bg-green-500 hover:text-white py-2 px-3 rounded-lg transition text-left">
+                        WhatsApp
+                    </button>
+                </div>
+                
+                <!-- Input -->
+                <div class="flex space-x-2">
+                    <input type="text" id="chat-input" 
+                           class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-primary"
+                           placeholder="Escriba su mensaje..."
+                           onkeypress="handleChatKeyPress(event)">
+                    <button onclick="sendMessage()" class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-secondary transition">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Botón Toggle -->
+        <button onclick="toggleChat()" 
+                class="bg-primary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center text-2xl hover:bg-secondary transition transform hover:scale-110 mb-4">
+            <i class="fas fa-comments"></i>
+        </button>
+    </div>
+
+    <!-- ============================================
+         SCRIPTS JAVASCRIPT
+         ============================================ -->
+    <script>
+        // ==========================================
+        // DATOS EDITABLES (Simulando base de datos)
+        // ==========================================
+        
+        // PROPIEDADES - Fácil de editar
+        const propertiesData = [
+            {
+                id: 1,
+                title: "Apartamento de Lujo - Chicó",
+                price: "$850,000,000",
+                location: "Chicó Norte, Bogotá",
+                beds: 3,
+                baths: 2,
+                area: "120 m²",
+                image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=600&h=400&fit=crop",
+                type: "Venta"
+            },
+            {
+                id: 2,
+                title: "Oficina Ejecutiva - Centro",
+                price: "$3,500,000/mes",
+                location: "Centro Internacional, Bogotá",
+                beds: 0,
+                baths: 2,
+                area: "85 m²",
+                image: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=600&h=400&fit=crop",
+                type: "Arriendo"
+            },
+            {
+                id: 3,
+                title: "Casa Campestre - Cajicá",
+                price: "$1,200,000,000",
+                location: "Cajicá, Cundinamarca",
+                beds: 4,
+                baths: 3,
+                area: "350 m²",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&h=400&fit=crop",
+                type: "Venta"
+            },
+            {
+                id: 4,
+                title: "Local Comercial - Zona T",
+                price: "$8,000,000/mes",
+                location: "Zona T, Bogotá",
+                beds: 0,
+                baths: 2,
+                area: "150 m²",
+                image: "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&h=400&fit=crop",
+                type: "Arriendo"
+            },
+            {
+                id: 5,
+                title: "Apartamento Estudio - Chapinero",
+                price: "$450,000,000",
+                location: "Chapinero, Bogota",
+                beds: 1,
+                baths: 1,
+                area: "45 m²",
+                image: "https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=600&h=400&fit=crop",
+                type: "Venta"
+            },
+            {
+                id: 6,
+                title: "Edificio Corporativo - Salitre",
+                price: "$5,500,000,000",
+                location: "Salitre, Bogotá",
+                beds: 0,
+                baths: 10,
+                area: "2000 m²",
+                image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=600&h=400&fit=crop",
+                type: "Venta"
+            }
+        ];
+
+        // TESTIMONIOS - Fácil de editar
+        const testimonialsData = [
+            {
+                id: 1,
+                name: "María González",
+                role: "Propietaria",
+                comment: "Excelente servicio de administración de propiedad horizontal. Han transformado completamente la gestión de nuestro edificio. Muy profesionales.",
+                rating: 5,
+                image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop"
+            },
+            {
+                id: 2,
+                name: "Carlos Rodríguez",
+                role: "Inversionista",
+                comment: "Me ayudaron a encontrar la propiedad perfecta para invertir. Su asesoría fue clave para tomar la mejor decisión. Altamente recomendados.",
+                rating: 5,
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop"
+            },
+            {
+                id: 3,
+                name: "Ana Martínez",
+                role: "Gerente Empresarial",
+                comment: "El outsourcing administrativo y contable ha sido fundamental para optimizar nuestra empresa. Profesionales, puntuales y muy eficientes.",
+                rating: 5,
+                image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop"
+            }
+        ];
+
+        // ==========================================
+        // FUNCIONES DE RENDERIZADO
+        // ==========================================
+
+        // Renderizar Propiedades
+        function renderProperties() {
+            const container = document.getElementById('properties-grid');
+            container.innerHTML = propertiesData.map(prop => `
+                <div class="property-card bg-white rounded-2xl shadow-lg overflow-hidden scroll-reveal">
+                    <div class="relative overflow-hidden h-56">
+                        <img src="${prop.image}" alt="${prop.title}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 bg-accent text-dark text-xs font-bold px-3 py-1 rounded-full">
+                            ${prop.type}
+                        </div>
+                        <div class="absolute bottom-4 right-4 bg-primary text-white text-lg font-bold px-4 py-2 rounded-lg">
+                            ${prop.price}
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-dark mb-2">${prop.title}</h3>
+                        <p class="text-gray-500 text-sm mb-4"><i class="fas fa-map-marker-alt text-primary mr-2"></i>${prop.location}</p>
+                        
+                        <div class="flex justify-between text-sm text-gray-600 mb-4 border-t border-b border-gray-100 py-3">
+                            ${prop.beds > 0 ? `<span><i class="fas fa-bed text-primary mr-1"></i> ${prop.beds} Hab</span>` : ''}
+                            <span><i class="fas fa-bath text-primary mr-1"></i> ${prop.baths} Baños</span>
+                            <span><i class="fas fa-ruler-combined text-primary mr-1"></i> ${prop.area}</span>
+                        </div>
+                        
+                        <button onclick="inquireProperty('${prop.title}')" class="w-full bg-primary text-white py-2 rounded-lg hover:bg-secondary transition font-medium">
+                            Consultar Propiedad
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Renderizar Testimonios
+        function renderTestimonials() {
+            const container = document.getElementById('testimonials-grid');
+            container.innerHTML = testimonialsData.map(test => `
+                <div class="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 scroll-reveal">
+                    <div class="flex items-center mb-4">
+                        <img src="${test.image}" alt="${test.name}" class="w-14 h-14 rounded-full object-cover border-2 border-accent mr-4">
+                        <div>
+                            <h4 class="font-bold text-lg">${test.name}</h4>
+                            <p class="text-accent text-sm">${test.role}</p>
+                        </div>
+                    </div>
+                    <div class="mb-4 text-accent text-sm">
+                        ${Array(test.rating).fill('<i class="fas fa-star"></i>').join('')}
+                    </div>
+                    <p class="text-gray-300 italic">"${test.comment}"</p>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // FUNCIONES INTERACTIVAS
+        // ==========================================
+
+        // Menú Móvil
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Navegación sticky
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+            
+            // Animaciones scroll
+            revealOnScroll();
+        });
+
+        // Animaciones al hacer scroll
+        function revealOnScroll() {
+            const reveals = document.querySelectorAll('.scroll-reveal');
+            reveals.forEach(element => {
+                const windowHeight = window.innerHeight;
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    element.classList.add('active');
+                }
+            });
+        }
+
+        // Lightbox Galería
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            lightboxImg.src = img.src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+
+        // Seleccionar servicio en formulario
+        function selectService(serviceName) {
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('service-select').value = serviceName;
+        }
+
+        // Consultar propiedad específica
+        function inquireProperty(propertyTitle) {
+            document.getElementById('contacto').scrollIntoView({ behavior: 'smooth' });
+            document.querySelector('textarea[name="message"]').value = `Me interesa la propiedad: ${propertyTitle}. Por favor contactarme para más información.`;
+        }
+
+        // Cargar más propiedades (simulación)
+        function loadMoreProperties() {
+            alert('En una implementación real, esto cargaría más propiedades desde el servidor o mostraría una página de listado completo.');
+        }
+
+        // ==========================================
+        // CHATBOT FUNCIONALIDAD
+        // ==========================================
+        
+        let chatOpen = false;
+        
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            chatOpen = !chatOpen;
+            
+            if (chatOpen) {
+                chatWindow.classList.add('active');
+            } else {
+                chatWindow.classList.remove('active');
+            }
+        }
+
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (message) {
+                addMessage(message, 'user');
+                input.value = '';
+                
+                // Respuesta automática simulada
+                setTimeout(() => {
+                    const response = getBotResponse(message);
+                    addMessage(response, 'bot');
+                }, 1000);
+            }
+        }
+
+        function sendQuickMessage(type) {
+            let message = '';
+            let response = '';
+            
+            switch(type) {
+                case 'servicios':
+                    message = '¿Qué servicios ofrecen?';
+                    response = 'Ofrecemos: Asesoría Inmobiliaria, Administración de Propiedad Horizontal, Bienes Raíces, Outsourcing Administrativo/Contable y Consultoría Empresarial. ¿Cuál le interesa?';
+                    break;
+                case 'propiedades':
+                    message = 'Ver propiedades';
+                    response = 'Puede ver nuestras propiedades destacadas en la sección "Propiedades". ¿Busca algo específico? (apartamento, casa, oficina, local)';
+                    break;
+                case 'contacto':
+                    message = 'Quiero contactarlos';
+                    response = 'Puede llenar el formulario en la sección Contacto, llamarnos al +57 300 611 9185, o escribirnos por WhatsApp haciendo clic en el botón verde.';
+                    break;
+                case 'whatsapp':
+                    message = 'WhatsApp';
+                    response = 'Redirigiendo a WhatsApp...';
+                    window.open('https://wa.me/573006119185?text=Hola,%20quiero%20recibir%20asesoría%20de%20Horizontal%20Asesores.', '_blank');
+                    break;
+            }
+            
+            addMessage(message, 'user');
+            setTimeout(() => addMessage(response, 'bot'), 800);
+        }
+
+        function addMessage(text, sender) {
+            const container = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `chat-message chat-${sender}`;
+            messageDiv.textContent = text;
+            container.appendChild(messageDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function getBotResponse(input) {
+            input = input.toLowerCase();
+            
+            if (input.includes('hola') || input.includes('buenos')) {
+                return '¡Hola! Bienvenido a Horizontal Asesores. ¿En qué puedo ayudarle hoy?';
+            } else if (input.includes('precio') || input.includes('valor') || input.includes('cuesta')) {
+                return 'Los precios varían según el servicio o propiedad. ¿Podría indicarme específicamente qué le interesa para darle información detallada?';
+            } else if (input.includes('hora') || input.includes('atienden')) {
+                return 'Nuestro horario de atención es: Lunes a Viernes de 8:00 AM a 6:00 PM y Sábados de 9:00 AM a 1:00 PM.';
+            } else if (input.includes('ubicación') || input.includes('dirección') || input.includes('donde')) {
+                return 'Estamos ubicados en Carrera 38C # 26-95, Soledad, Atlántico. ¿Desea agendar una cita presencial?';
+            } else if (input.includes('gracias')) {
+                return '¡Con gusto! Estamos aquí para servirle. ¿Hay algo más en lo que pueda ayudarle?';
+            } else {
+                return 'Entiendo. Para mejor atención, le sugiero contactarnos directamente por WhatsApp o llenar el formulario de contacto. Un asesor especializado le atenderá pronto.';
+            }
+        }
+
+        // ==========================================
+        // INICIALIZACIÓN
+        // ==========================================
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProperties();
+            renderTestimonials();
+            revealOnScroll();
+            
+            // Cerrar lightbox con tecla ESC
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeLightbox();
+            });
+            
+            // Cerrar lightbox al hacer clic fuera
+            document.getElementById('lightbox').addEventListener('click', (e) => {
+                if (e.target.id === 'lightbox') closeLightbox();
+            });
+        });
+
+        // ==========================================
+        // CONFIGURACIÓN FORMSPREE
+        // ==========================================
+        /*
+        INSTRUCCIONES PARA CONFIGURAR EL FORMULARIO DE CONTACTO:
+        
+        1. Ve a https://formspree.io/register
+        2. Crea una cuenta gratuita
+        3. Crea un nuevo formulario
+        4. Copia el endpoint URL (ej: https://formspree.io/f/xnqkvpzy)
+        5. Reemplaza YOUR_FORM_ID en la línea 635 con tu ID
+        
+        El plan gratuito incluye:
+        - 50 envíos por mes
+        - Confirmación por email
+        - Protección contra spam
+        */
+    </script>
+
+</body>
+</html>
